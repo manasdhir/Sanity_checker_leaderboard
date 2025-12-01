@@ -1,0 +1,35 @@
+{
+  "videos": [
+    {
+      "video_id": "VID_001",
+      "events": [
+        { "start": 0, "end": 150, "label": "mouth" },
+        { "start": 151, "end": 400, "label": "esophagus" },
+        { "start": 401, "end": 1200, "label": "stomach" },
+        { "start": 1201, "end": 3500, "label": "small intestine" },
+        { "start": 3501, "end": 4000, "label": "colon" },
+        { "start": 850, "end": 900, "label": "z-line" },
+        { "start": 1150, "end": 1200, "label": "pylorus" },
+        { "start": 3450, "end": 3500, "label": "ileocecal valve" },
+        { "start": 2100, "end": 2150, "label": "active bleeding" },
+        { "start": 1500, "end": 1600, "label": "polyp" }
+      ]
+    },
+    {
+      "video_id": "VID_002",
+      "events": [
+        { "start": 0, "end": 100, "label": "mouth" },
+        { "start": 101, "end": 300, "label": "esophagus" },
+        { "start": 301, "end": 1000, "label": "stomach" },
+        { "start": 1001, "end": 2800, "label": "small intestine" },
+        { "start": 2801, "end": 3200, "label": "colon" },
+        { "start": 280, "end": 300, "label": "z-line" },
+        { "start": 980, "end": 1000, "label": "pylorus" },
+        { "start": 2780, "end": 2800, "label": "ileocecal valve" },
+        { "start": 1200, "end": 1250, "label": "ulcer" },
+        { "start": 1800, "end": 1900, "label": "erosion" },
+        { "start": 2200, "end": 2250, "label": "angiectasia" }
+      ]
+    }
+  ]
+}

@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+/* E-reader theme variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #ffffff;
+    --foreground: #000000;
+    --border: #d1d5db;
+    --muted: #6b7280;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
+/* System dark mode support */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    :root {
+        --background: #000000;
+        --foreground: #ffffff;
+        --border: #4b5563;
+        --muted: #9ca3af;
+    }
+}
+
+/* Base styles for e-reader theme */
+* {
+    box-sizing: border-box;
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family:
+        var(--font-sans),
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    line-height: 1.6;
+}
+
+/* Ensure proper contrast for text selection */
+::selection {
+    background: var(--foreground);
+    color: var(--background);
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+}
+
+/* Smooth theme transitions for all elements */
+*,
+*::before,
+*::after {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Prevent flash of unstyled content */
+html {
+    background-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+    html {
+        background-color: #000000;
+    }
 }
