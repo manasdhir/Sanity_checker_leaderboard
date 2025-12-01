@@ -27,6 +27,7 @@ export default function Submit() {
     participant_id: number;
     email: string;
     token: string;
+    team_name?: string;
   } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<
@@ -184,7 +185,7 @@ export default function Submit() {
         setErrorMessage(""); // Clear any previous errors
         setSuccessMessage(`✅ Results submitted successfully!
 
-Participant ID: ${teamInfo.participant_id}
+Team: ${teamInfo.team_name || teamInfo.email}
 Submission ID: ${result.submission_id}
 Score: ${result.score ? result.score.toFixed(4) : "Calculating..."}
 
@@ -240,13 +241,13 @@ Your submission has been recorded and will appear on the leaderboard.`);
                     Registered Team
                   </h3>
                   <p className="text-sm text-black dark:text-white font-medium">
-                    Team {teamInfo.participant_id}
+                    {teamInfo.team_name || teamInfo.email}
                   </p>
                   <p className="text-xs text-gray-600 dark:text-gray-400">
-                    Token: {teamInfo.token}
-                  </p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">
-                    Email: {teamInfo.email}
+                    {teamInfo.team_name && (
+                      <span>Email: {teamInfo.email} • </span>
+                    )}
+                    ID: {teamInfo.participant_id} • Token: {teamInfo.token}
                   </p>
                 </div>
               )}

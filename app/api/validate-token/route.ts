@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     // Query participants table in Supabase
     const { data: participant, error } = await supabase
       .from("participants")
-      .select("*")
+      .select("id, email, token, team_name")
       .eq("token", token.trim())
       .single();
 
@@ -31,6 +31,7 @@ export async function POST(req: Request) {
         participant_id: participant.id,
         email: participant.email,
         token: participant.token,
+        team_name: participant.team_name,
       },
     });
   } catch (error) {

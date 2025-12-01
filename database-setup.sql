@@ -7,7 +7,8 @@
 CREATE TABLE IF NOT EXISTS participants (
   id SERIAL PRIMARY KEY,
   email VARCHAR(255) NOT NULL UNIQUE,
-  token VARCHAR(255) NOT NULL UNIQUE
+  token VARCHAR(255) NOT NULL UNIQUE,
+  team_name VARCHAR(255)
 );
 
 -- Add indexes for participants table
@@ -88,6 +89,7 @@ WITH ranked_scores AS (
   SELECT
     s.*,
     p.email,
+    p.team_name,
     ROW_NUMBER() OVER (PARTITION BY s.participant_id ORDER BY s.score DESC, s.created_at DESC) as rn
   FROM scores s
   JOIN participants p ON s.participant_id = p.id
@@ -97,6 +99,7 @@ SELECT
   participant_id,
   token,
   email,
+  team_name,
   score,
   videos_count,
   total_events,
@@ -121,13 +124,13 @@ GRANT USAGE, SELECT ON SEQUENCE scores_id_seq TO anon, authenticated;
 -- 8. INSERT SAMPLE DATA (FOR TESTING)
 -- =====================================================
 -- Insert sample participants for testing
-INSERT INTO participants (email, token) VALUES
-('team.alpha@stanford.edu', 'RARE2026_ALPHA_001'),
-('team.beta@mit.edu', 'RARE2026_BETA_002'),
-('team.gamma@usp.br', 'RARE2026_GAMMA_003'),
-('team.delta@ox.ac.uk', 'RARE2026_DELTA_004'),
-('team.epsilon@u-tokyo.ac.jp', 'RARE2026_EPSILON_005'),
-('demo@example.com', 'RARE2026_DEMO_999')
+INSERT INTO participants (email, token, team_name) VALUES
+('team.alpha@stanford.edu', 'RARE2026_ALPHA_001', 'Team Alpha Vision'),
+('team.beta@mit.edu', 'RARE2026_BETA_002', 'MedVision AI'),
+('team.gamma@usp.br', 'RARE2026_GAMMA_003', 'DeepGastro'),
+('team.delta@ox.ac.uk', 'RARE2026_DELTA_004', 'VCE Intelligence'),
+('team.epsilon@u-tokyo.ac.jp', 'RARE2026_EPSILON_005', 'Neural Endoscopy'),
+('demo@example.com', 'RARE2026_DEMO_999', 'Demo Team')
 ON CONFLICT (email) DO NOTHING;
 
 -- =====================================================

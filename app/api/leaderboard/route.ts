@@ -6,7 +6,12 @@ export async function GET() {
     // Get all scores with participant info
     const { data: scores, error } = await supabase
       .from("scores")
-      .select("*")
+      .select(
+        `
+        *,
+        participants(email, team_name)
+      `,
+      )
       .order("score", { ascending: false });
 
     if (error) {
@@ -44,7 +49,12 @@ export async function GET() {
       )
       .map((entry: Record<string, unknown>, index: number) => ({
         rank: index + 1,
-        username: `Team ${entry.participant_id}`,
+        username:
+          (entry.participants as { email?: string; team_name?: string } | null)
+            ?.team_name ||
+          (entry.participants as { email?: string; team_name?: string } | null)
+            ?.email ||
+          `Team ${entry.participant_id}`,
         score: Math.round((entry.score as number) * 1000), // Convert to points scale
         problemsSolved: (entry.videos_count as number) || 0,
         avatar: "🔬",

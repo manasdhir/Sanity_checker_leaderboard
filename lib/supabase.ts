@@ -10,6 +10,7 @@ export interface Participant {
   id: number;
   email: string;
   token: string;
+  team_name?: string;
 }
 
 export interface Score {
